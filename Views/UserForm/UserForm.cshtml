@@ -1,0 +1,16 @@
+@using Models
+@model UserRequest
+<!-- webform.html -->
+<form asp-action="Register" asp-controller="User" method="post">
+    <div>
+        <label asp-for="Username"></label>
+        <input asp-for="Username" type="text" />
+    </div>
+    
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" type="email" />
+    </div>
+    
+    <button type="submit">Submit</button>
+</form>
