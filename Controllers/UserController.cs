@@ -19,11 +19,12 @@ public class UserController : Controller
     [HttpPost("register")]
     public async Task<IActionResult> Register([FromForm] UserRequest request)
     {
+        if (!ModelState.IsValid)
+            return View("UserForm", request);
+
         var result = await _userService.RegisterUserAsync(request);
-        if (result.Success)
-        {
-            return RedirectToAction("Success");
-        }
+        if (result.Success) return RedirectToAction("Success");
+        ModelState.AddModelError(string.Empty, result.Message);
         return View("UserForm", request);
     }
 }
